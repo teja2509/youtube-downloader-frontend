@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Media Downloader</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-download"></i> YouTube Media Downloader</h1>
+            <p class="subtitle">Download videos and audio from YouTube for free</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <div class="input-section">
+                    <div class="input-group">
+                        <i class="fas fa-link"></i>
+                        <input type="text" id="urlInput" placeholder="Paste YouTube URL here...">
+                        <button id="pasteBtn" class="btn-secondary">
+                            <i class="fas fa-paste"></i> Paste
+                        </button>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button id="getFormatsBtn" class="btn-primary">
+                            <i class="fas fa-list"></i> Get Available Formats
+                        </button>
+                        <button id="clearBtn" class="btn-secondary">
+                            <i class="fas fa-broom"></i> Clear
+                        </button>
+                    </div>
+                </div>
+
+                <div class="formats-section" id="formatsSection" style="display: none;">
+                    <h3>Select Format</h3>
+                    <div class="format-options" id="formatOptions">
+                        <!-- Formats will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="download-section" id="downloadSection" style="display: none;">
+                    <h3>Download Progress</h3>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progressBar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-text" id="progressText">0%</div>
+                    </div>
+                    <div class="file-info" id="fileInfo"></div>
+                    <button id="cancelBtn" class="btn-danger" style="display: none;">
+                        <i class="fas fa-stop-circle"></i> Cancel Download
+                    </button>
+                </div>
+
+                <div class="info-section">
+                    <div class="info-box">
+                        <i class="fas fa-info-circle"></i>
+                        <p>This tool allows you to download YouTube videos and audio in various formats. 
+                           No files are stored on our servers.</p>
+                    </div>
+                    <div class="features">
+                        <h4><i class="fas fa-star"></i> Features:</h4>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Multiple quality options</li>
+                            <li><i class="fas fa-check-circle"></i> Audio extraction (MP3)</li>
+                            <li><i class="fas fa-check-circle"></i> Real-time progress</li>
+                            <li><i class="fas fa-check-circle"></i> No waiting time</li>
+                            <li><i class="fas fa-check-circle"></i> Completely free</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h3><i class="fas fa-graduation-cap"></i> How to Use:</h3>
+                <ol>
+                    <li>Copy a YouTube video URL</li>
+                    <li>Paste it in the input field above</li>
+                    <li>Click "Get Available Formats"</li>
+                    <li>Select your preferred quality/format</li>
+                    <li>Click "Download" and wait for completion</li>
+                </ol>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2024 YouTube Media Downloader | Made with <i class="fas fa-heart"></i> for educational purposes</p>
+            <p class="disclaimer">
+                <i class="fas fa-exclamation-triangle"></i> 
+                Disclaimer: Download copyrighted content only for personal use with permission.
+            </p>
+        </footer>
+    </div>
+
+    <div id="loading" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>Loading formats...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
